@@ -6,7 +6,7 @@ vote of raw hits.
 """
 from dataclasses import dataclass, field
 
-from src.claims import Claim, extract_claims
+from src.claims import extract_claims
 from src.search import search
 from src.stance import classify
 from src.reliability import score_url, score_corpus_doc
