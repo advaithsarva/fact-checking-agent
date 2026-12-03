@@ -570,7 +570,9 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             if sample.parent != SAMPLES.resolve() or not sample.is_file():
                 self._error(404, "Sample not found.")
                 return
-            self._send(200, "text/plain; charset=utf-8", sample.read_bytes())
+            # JSON like every other endpoint: the page reads data.text and data.name.
+            # Plain text here broke LOAD SAMPLE ("Unexpected token ... is not valid JSON").
+            self._json(200, {"name": name, "text": sample.read_text(encoding="utf-8")})
             return
         if path == "/report":
             with REPORT_LOCK:
