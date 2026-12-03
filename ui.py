@@ -41,11 +41,13 @@ _STYLE = r"""
   --bg:#f2f1ee; --panel:#e9e8e4; --card:#faf9f7; --line:#d9d8d3;
   --ink:#16161f; --mute:#6b6a66; --inv:#f2f1ee; --acc-t:#2547c9;
   --ok:#168f3e; --bad:#d63031;
+  --ok-t:#11752f; --vio-t:#7c3aed; /* tag text tones: spec moss/violet are under 4.5:1 as 9.9px text on --card */
 }
 [data-theme="dark"] {
   --bg:#101014; --panel:#1a1a20; --card:#16161b; --line:#2a2a31;
   --ink:#f2f1ee; --mute:#8d8c88; --inv:#16161f; --acc-t:#8ea2f0;
   --ok:#4fbf72; --bad:#ef6b6c;
+  --ok-t:#4fbf72; --vio-t:#a78bfa;
 }
 * { box-sizing:border-box; border-radius:0 !important; }
 html { scroll-behavior:smooth; }
@@ -148,8 +150,8 @@ textarea:focus,select:focus { border-color:var(--acc-t); }
   padding:.3rem .382rem; border:1px solid currentColor; color:var(--mute);
   font-size:.618rem; line-height:1; letter-spacing:.1em;
 }
-.tag.acc { color:var(--acc-t); } .tag.ok { color:var(--ok); } .tag.bad { color:var(--bad); }
-.tag.vio { color:#8b5cf6; } .tag.mute { color:var(--mute); }
+.tag.acc { color:var(--acc-t); } .tag.ok { color:var(--ok-t); } .tag.bad { color:var(--bad); }
+.tag.vio { color:var(--vio-t); } .tag.mute { color:var(--mute); }
 .hidden { display:none !important; }
 .mode-note { margin:var(--s-1) 0 0; color:var(--mute); font-size:.78rem; }
 .status { min-height:1.6em; margin:var(--s0) 0 0; color:var(--mute); font:400 .75rem/1.5 "Geist Mono",monospace; }
